@@ -49,6 +49,14 @@ public class TextureHW: NSObject, FlutterTexture, ResizableTextureProtocol {
     return Unmanaged.passRetained(textureContext!.pixelBuffer)
   }
 
+  public func setFrameInterpolation(enabled: Bool, targetFps: Double) {
+    // 硬件路径（OpenGL ES）暂不支持补帧，保持直通。
+  }
+
+  public var pendingFrameCount: Int {
+    textureContexts.current != nil ? 1 : 0
+  }
+
   private func initMPV() {
     EAGLContext.setCurrent(context)
     defer {
