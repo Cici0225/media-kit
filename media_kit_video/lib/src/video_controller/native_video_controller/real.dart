@@ -139,6 +139,18 @@ class NativeVideoController extends PlatformVideoController {
     });
   }
 
+  @override
+  Future<void>? setFrameInterpolation({
+    required bool enabled,
+    required double targetFps,
+  }) {
+    return _channel.invokeMethod('VideoOutputManager.SetFrameInterpolation', {
+      'handle': player.handle.toString(),
+      'enabled': enabled,
+      'targetFps': targetFps,
+    });
+  }
+
   /// Disposes the instance. Releases allocated resources back to the system.
   Future<void> _dispose() {
     final handle = player.handle;

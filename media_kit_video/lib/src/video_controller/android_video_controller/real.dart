@@ -259,6 +259,16 @@ class AndroidVideoController extends PlatformVideoController {
     );
   }
 
+  @override
+  Future<void>? setFrameInterpolation({
+    required bool enabled,
+    required double targetFps,
+  }) {
+    throw UnsupportedError(
+      '[AndroidVideoController.setFrameInterpolation] is not available on Android',
+    );
+  }
+
   /// Disposes the instance. Releases allocated resources back to the system.
   Future<void> _dispose() async {
     // Dispose the [StreamSubscription]s.

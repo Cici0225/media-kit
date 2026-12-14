@@ -46,6 +46,16 @@ abstract class PlatformVideoController {
   /// * “With great power comes great responsibility”
   Future<void>? setSize({int? width, int? height});
 
+  /// Sets frame interpolation (motion frame rate conversion) state.
+  ///
+  /// Only effective on iOS 26+ where VideoToolbox low-latency frame
+  /// interpolation is available. [enabled] toggles the feature, [targetFps]
+  /// selects the output frame rate (60 or 120).
+  Future<void>? setFrameInterpolation({
+    required bool enabled,
+    required double targetFps,
+  });
+
   /// A [Future] that completes when the first video frame has been rendered.
   Future<void> get waitUntilFirstFrameRendered =>
       waitUntilFirstFrameRenderedCompleter.future;
