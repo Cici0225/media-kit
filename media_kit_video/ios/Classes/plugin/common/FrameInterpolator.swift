@@ -176,12 +176,14 @@ public final class FrameInterpolator {
                 outputBuffers.append(out)
             }
 
-            let parameters = VTLowLatencyFrameInterpolationParameters(
+            guard let parameters = VTLowLatencyFrameInterpolationParameters(
                 sourceFrame: source,
                 previousFrame: previousFrame,
                 interpolationPhase: phases.map { Float($0) },
                 destinationFrames: destinations
-            )
+            ) else {
+                return nil
+            }
 
             var processError: Error?
             let semaphore = DispatchSemaphore(value: 0)
