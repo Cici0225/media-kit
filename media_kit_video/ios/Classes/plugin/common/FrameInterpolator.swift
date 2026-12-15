@@ -179,7 +179,7 @@ public final class FrameInterpolator {
             let parameters = VTLowLatencyFrameInterpolationParameters(
                 sourceFrame: source,
                 previousFrame: previousFrame,
-                interpolationPhase: phases,
+                interpolationPhase: phases.map { Float($0) },
                 destinationFrames: destinations
             )
 
